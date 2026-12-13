@@ -29,15 +29,17 @@ function hmLoadTikTokPixel() {
 if (hmTtqConsent === 'granted') { hmLoadTikTokPixel(); }
 </script>
 <style>
-.consent-banner{max-width:1120px;margin:12px auto 0;width:calc(100% - 32px);background:#071d3b;color:#fff;border:1px solid #8f763c;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;text-align:start;scroll-margin-top:10px}
+.consent-banner{max-width:1120px;margin:10px auto 0;width:100%;background:#0b2852;color:#fff;border:1px solid #8f763c;border-radius:10px;padding:7px 10px;display:flex;align-items:center;gap:10px;text-align:start;scroll-margin-block:8px}
 .consent-banner[hidden]{display:none}
-.consent-text{flex:1;min-width:0}
-.consent-text strong{display:block;color:#f4c643;margin-bottom:2px}
-.consent-text p{margin:0;font-size:.875rem;line-height:1.55;color:#fff}
-.consent-actions{display:flex;gap:8px;flex-shrink:0}
-.consent-actions .btn{flex:1;min-height:44px;padding:6px 14px;border:1px solid #d5dce4;background:#fff;color:#0b2852;white-space:nowrap}
+.consent-text{flex:1;min-width:0;font-size:.8125rem;line-height:1.5;color:#fff}
+.consent-text strong{color:#f4c643}
+.consent-text p{margin:0}
+.consent-actions{display:flex;gap:6px;flex-shrink:0}
+.consent-actions .btn{flex:1;min-height:44px;min-width:72px;padding:4px 9px;border:1px solid #d5dce4;border-radius:8px;background:#fff;color:#0b2852;white-space:nowrap;font-size:.8125rem}
+.consent-actions .btn:focus-visible,.privacy-settings:focus-visible{outline:2px solid #f4c643;outline-offset:2px}
 .privacy-settings{background:none;color:inherit;border:0;padding:6px 12px;min-height:44px;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media(max-width:650px){.consent-banner{display:block;padding:10px 12px}.consent-actions{margin-top:8px}.copyright{padding-inline:56px}}
+@media(max-width:650px){.consent-banner{display:grid;gap:5px;padding:7px 9px}.copyright{padding-inline:56px}}
+@media(max-width:520px){.consent-banner{margin-inline-start:48px;margin-inline-end:0;width:calc(100% - 48px)}}
 </style>
 </head>
 <body>
@@ -68,17 +70,6 @@ if (hmTtqConsent === 'granted') { hmLoadTikTokPixel(); }
       </a>
     </nav>
   </header>
-  <div class="consent-banner" id="consentBanner" role="region" aria-label="إشعار الخصوصية" hidden>
-    <div class="consent-text">
-      <strong>قياس زيارات الموقع</strong>
-      <p>إذا وافقت، يرسل البيكسل إلى تيك توك بيانات فتح الصفحة وتحميل صفحة الإعلان وضغطات واتساب لقياس أداء الإعلانات. تشمل البيانات عنوان IP، ونوع الجهاز والمتصفح، ورابط الصفحة والمصدر الذي أتيت منه، ومعرّفات من ملفات تعريف الارتباط (الكوكيز). يمكنك الرفض ومتابعة استخدام الموقع، أو تغيير اختيارك من «إعدادات الخصوصية» أسفل الصفحة.</p>
-    </div>
-    <div class="consent-actions">
-      <button type="button" class="btn" id="consentAccept">أوافق</button>
-      <button type="button" class="btn" id="consentReject">لا أوافق</button>
-    </div>
-  </div>
-
 
   <main>
     <section class="hero" id="home">
@@ -235,6 +226,15 @@ if (hmTtqConsent === 'granted') { hmLoadTikTokPixel(); }
   <footer>
     <div class="copyright">جميع الحقوق محفوظة © <span id="year">2026</span> — مؤسسة حور محمد </div>
     <button type="button" class="privacy-settings" id="privacySettings">إعدادات الخصوصية</button>
+    <div class="consent-banner" id="consentBanner" role="region" aria-label="إشعار الخصوصية" hidden>
+      <div class="consent-text">
+        <p><strong>قياس زيارات الموقع:</strong> بموافقتك، يقيس تيك توك فتح الموقع وصفحة الإعلان وضغطات واتساب. يتلقى عنوان IP، وبيانات الجهاز والمتصفح، ورابط الصفحة ومصدر الزيارة، ومعرّفات الكوكيز. يمكنك الرفض واستخدام الموقع أو تغيير اختيارك من «إعدادات الخصوصية».</p>
+      </div>
+      <div class="consent-actions">
+        <button type="button" class="btn" id="consentAccept">أوافق</button>
+        <button type="button" class="btn" id="consentReject">لا أوافق</button>
+      </div>
+    </div>
   </footer>
 </div>
 <script>
