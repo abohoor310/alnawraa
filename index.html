@@ -11,7 +11,34 @@
 <meta property="og:image" content="photos/5-hero.jpg" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b2852'/%3E%3Cpath d='M6 12.2 12 6.5l6 5.7M8 11v7.5h8V11' stroke='%23f4c643' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="4-style.css" />
-<!-- TikTok Pixel: الصق كود البيكسل الخاص بحسابك هنا عند الحاجة -->
+<!-- TikTok Pixel (opt-in only): لا يعمل البيكسل ولا تُشارك أي بيانات إلا بعد موافقة الزائر من شريط الخصوصية -->
+<script>
+var HM_TTQ_CONSENT_KEY = 'hm_ttq_consent';
+var hmTtqConsent = null;
+try { hmTtqConsent = localStorage.getItem(HM_TTQ_CONSENT_KEY); } catch (e) {}
+function hmLoadTikTokPixel() {
+  if (window.ttq && window.ttq.load) { window.ttq.grantConsent(); return; }
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(n,a)};
+    ttq.holdConsent();
+    ttq.load('DCFFDIBC77U3TBBAFSIG');
+    ttq.grantConsent();
+    ttq.page();
+  }(window, document, 'ttq');
+}
+if (hmTtqConsent === 'granted') { hmLoadTikTokPixel(); }
+</script>
+<style>
+.consent-banner{max-width:1120px;margin:12px auto 0;width:calc(100% - 32px);background:#071d3b;color:#fff;border:1px solid #8f763c;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;text-align:start;scroll-margin-top:10px}
+.consent-banner[hidden]{display:none}
+.consent-text{flex:1;min-width:0}
+.consent-text strong{display:block;color:#f4c643;margin-bottom:2px}
+.consent-text p{margin:0;font-size:.875rem;line-height:1.55;color:#fff}
+.consent-actions{display:flex;gap:8px;flex-shrink:0}
+.consent-actions .btn{flex:1;min-height:44px;padding:6px 14px;border:1px solid #d5dce4;background:#fff;color:#0b2852;white-space:nowrap}
+.privacy-settings{background:none;color:inherit;border:0;padding:6px 12px;min-height:44px;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:650px){.consent-banner{display:block;padding:10px 12px}.consent-actions{margin-top:8px}.copyright{padding-inline:56px}}
+</style>
 </head>
 <body>
 <div class="page">
@@ -41,6 +68,17 @@
       </a>
     </nav>
   </header>
+  <div class="consent-banner" id="consentBanner" role="region" aria-label="إشعار الخصوصية" hidden>
+    <div class="consent-text">
+      <strong>قياس زيارات الموقع</strong>
+      <p>إذا وافقت، يرسل البيكسل إلى تيك توك بيانات فتح الصفحة وتحميل صفحة الإعلان وضغطات واتساب لقياس أداء الإعلانات. تشمل البيانات عنوان IP، ونوع الجهاز والمتصفح، ورابط الصفحة والمصدر الذي أتيت منه، ومعرّفات من ملفات تعريف الارتباط (الكوكيز). يمكنك الرفض ومتابعة استخدام الموقع، أو تغيير اختيارك من «إعدادات الخصوصية» أسفل الصفحة.</p>
+    </div>
+    <div class="consent-actions">
+      <button type="button" class="btn" id="consentAccept">أوافق</button>
+      <button type="button" class="btn" id="consentReject">لا أوافق</button>
+    </div>
+  </div>
+
 
   <main>
     <section class="hero" id="home">
@@ -179,6 +217,7 @@
     </section>
   </main>
 
+
   <div class="float-contact" aria-label="تواصل سريع">
     <a class="float-btn float-wa" aria-label="تواصل عبر واتساب" href="https://wa.me/966533932864" target="_blank" rel="noreferrer">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -194,7 +233,8 @@
   </div>
 
   <footer>
-    <div class="copyright">جميع الحقوق محفوظة © <span id="year">2026</span> — مؤسسة حور محمد</div>
+    <div class="copyright">جميع الحقوق محفوظة © <span id="year">2026</span> — مؤسسة حور محمد </div>
+    <button type="button" class="privacy-settings" id="privacySettings">إعدادات الخصوصية</button>
   </footer>
 </div>
 <script>
@@ -211,6 +251,45 @@ n.querySelectorAll('a').forEach(function (a) {
     n.classList.remove('open');
     t.setAttribute('aria-expanded', 'false');
     t.setAttribute('aria-label', 'فتح القائمة');
+  });
+});
+
+// موافقة بيكسل تيك توك + قياس ضغطات واتساب
+var banner = document.getElementById('consentBanner');
+function hmSetConsent(v) {
+  hmTtqConsent = v;
+  try { localStorage.setItem(HM_TTQ_CONSENT_KEY, v); } catch (e) {}
+}
+if (hmTtqConsent !== 'granted' && hmTtqConsent !== 'denied') { banner.hidden = false; }
+document.getElementById('consentAccept').addEventListener('click', function () {
+  hmSetConsent('granted');
+  banner.hidden = true;
+  hmLoadTikTokPixel();
+});
+document.getElementById('consentReject').addEventListener('click', function () {
+  hmSetConsent('denied');
+  banner.hidden = true;
+  if (window.ttq && window.ttq.revokeConsent) { try { window.ttq.revokeConsent(); } catch (e) {} }
+});
+document.getElementById('privacySettings').addEventListener('click', function (e) {
+  e.preventDefault();
+  banner.hidden = false;
+  document.getElementById('consentAccept').focus({preventScroll:true});
+  banner.scrollIntoView({block:'start'});
+});
+window.addEventListener('storage', function (e) {
+  if (e.key !== HM_TTQ_CONSENT_KEY && e.key !== null) { return; }
+  if (!e.newValue || e.newValue !== 'granted') {
+    hmTtqConsent = 'denied';
+    if (window.ttq && window.ttq.revokeConsent) { window.ttq.revokeConsent(); }
+  }
+});
+// حدث Contact واحد لكل ضغطة على واتساب، للزوار الموافقين فقط
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    if (hmTtqConsent === 'granted' && window.ttq && window.ttq.track) {
+      try { window.ttq.track('Contact'); } catch (e) {}
+    }
   });
 });
 </script>
